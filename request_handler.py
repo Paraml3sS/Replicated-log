@@ -63,7 +63,7 @@ class HandlersFactory(object):
                 self.end_headers()
 
             def parse_concern(self):
-                concern = self.quorum  # по замовчуванню записуємо в більшість
+                concern = self.quorum  # by default, write to a majority
 
                 query = parse.parse_qs(parse.urlsplit(self.path).query)
                 if query.get('concern'):
