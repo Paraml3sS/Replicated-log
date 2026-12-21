@@ -40,15 +40,15 @@ class ReplicationService:
                 print(f"Received response from secondary {server} server {resp} {resp.content}")
 
                 if resp.status_code == HTTPStatus.OK:
-                    # зменшити лічильник якщо все ок
+                    # count down when the write succeeded
                     count.count_down()
                     break
                 elif resp.status_code == HTTPStatus.INTERNAL_SERVER_ERROR:
-                    # спробувати ще якщо помилка
+                    # retry on error
                     tries += 1
                     retry_delayer.delay()
 
-            except requests.exceptions.ConnectionError:  # помилка зв'язку
+            except requests.exceptions.ConnectionError:  # connection error
                 print(f"Connection error with secondary server {server}")
                 tries += 1
                 retry_delayer.delay()
